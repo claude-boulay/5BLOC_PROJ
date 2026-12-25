@@ -65,7 +65,10 @@ affirmation du certificateur est signée, horodatée et non modifiable.
 | Dossier | Contenu |
 |---|---|
 | `contracts/IWineNFT.sol` | Interface : enums, structs, events, custom errors, signatures |
-| `contracts/WineNFT.sol` | Implémentation du contrat |
+| `contracts/WineBase.sol` | Contrat abstrait : stockage, règles appliquées à chaque transfert, lectures |
+| `contracts/WineConversions.sol` | Contrat abstrait : les quatre conversions |
+| `contracts/WineSwaps.sol` | Contrat abstrait : l'échange direct |
+| `contracts/WineNFT.sol` | Contrat déployé : constructeur, création des fûts, certification |
 | `test/` | Fixture commune et 95 tests Hardhat |
 | `scripts/` | Upload IPFS, déploiement, seed |
 | `ipfs/` | Vins de démo, certificats PDF fictifs, CID obtenus |
@@ -74,6 +77,21 @@ affirmation du certificateur est signée, horodatée et non modifiable.
 
 Nous avons séparé l'interface (`IWineNFT`) de l'implémentation dès le début. Cela a
 permis de commencer le front et les tests en parallèle du contrat, à partir de la même ABI.
+
+L'implémentation est découpée en contrats abstraits qui héritent les uns des autres :
+
+```
+ERC721 + AccessControl + IWineNFT
+            │
+        WineBase            stockage, _update, cooldown, lectures
+        ┌───┴────┐
+WineConversions  WineSwaps
+        └───┬────┘
+         WineNFT            constructeur, mintBarrel, certify, setLocation
+```
+
+Un seul contrat est déployé (`WineNFT`). Le découpage sert seulement à la lecture : chaque
+fichier correspond à une partie du cas d'usage.
 
 Choix techniques :
 
@@ -355,6 +373,9 @@ Couverture mesurée avec `npm run coverage` (solidity-coverage) :
 
 L'interface (`frontend/`) est en JavaScript simple avec Vite et ethers v6. Elle lit
 l'adresse et l'ABI dans `deployments/` et choisit le fichier selon le réseau de MetaMask.
+Le code est découpé en un module par partie de l'écran (`account.js`, `tokens.js`,
+`swaps.js`, `tokenDetails.js`, `forms.js`), plus des modules communs pour MetaMask
+(`wallet.js`), les transactions, les messages d'erreur et l'affichage.
 
 | Partie | Contenu |
 |---|---|

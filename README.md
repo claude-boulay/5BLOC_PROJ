@@ -106,12 +106,16 @@ lisent dans le contrat avec `getWineInfo`. Pour ajouter un vin, compléter
 ## Structure
 
 ```
-contracts/    IWineNFT.sol (interface) et WineNFT.sol (implémentation)
+contracts/    IWineNFT.sol         interface : structs, events, erreurs, signatures
+              WineBase.sol         stockage, règles appliquées à chaque transfert, lectures
+              WineConversions.sol  fût -> caisses / bouteilles, éclatement, regroupement
+              WineSwaps.sol        échange direct entre deux tokens
+              WineNFT.sol          contrat déployé : constructeur, création des fûts, certification
 test/         fixtures et tests Hardhat (socle, conversions, échanges)
 scripts/      upload IPFS, déploiement, seed
 ipfs/         vins de démo, certificats PDF, CID
 deployments/  adresse et ABI du contrat par réseau
-frontend/     interface web (Vite + ethers)
+frontend/     interface web (Vite + ethers), un module par partie de l'écran dans src/
 docs/         rapport technique
 ```
 

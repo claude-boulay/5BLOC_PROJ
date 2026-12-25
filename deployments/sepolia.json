@@ -1,9 +1,9 @@
 {
   "network": "sepolia",
   "chainId": 11155111,
-  "address": "0xe2B21B9ac2c9DFc8C8179B46F258A8c37D64e652",
+  "address": "0x3A2168BE46743cF691785aE9bFFA8f12a3B2015D",
   "deployer": "0xe2443F4c6Cd331F3c8041D940703893a12442780",
-  "blockNumber": 12408982,
+  "blockNumber": 12409180,
   "params": {
     "cooldown": 30,
     "lock": 600,
