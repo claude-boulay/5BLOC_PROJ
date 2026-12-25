@@ -2,7 +2,7 @@ const { ethers } = require("hardhat");
 const { time } = require("@nomicfoundation/hardhat-toolbox/network-helpers");
 
 // Valeurs par defaut du cas d'usage
-const COOLDOWN = 5 * 60;
+const COOLDOWN = 30;
 const LOCK = 10 * 60;
 const HOLDING_LIMIT = 175000; // 1750 L en centilitres
 
