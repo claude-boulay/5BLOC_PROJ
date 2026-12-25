@@ -101,6 +101,21 @@ describe("WineNFT - échange direct", function () {
         .withArgs(uncertifiedCase);
     });
 
+    it("refuse d'offrir un token qui n'est pas certifié", async function () {
+      const { wine, producer, aliceCase } = await loadFixture(swapFixture);
+      const barrelId = await mintBarrel(wine, producer);
+      await time.increase(COOLDOWN);
+      const tx = await wine.connect(producer).bottleBarrelToCases(barrelId);
+      const receipt = await tx.wait();
+      const uncertifiedCase = receipt.logs
+        .map((log) => wine.interface.parseLog(log))
+        .find((parsed) => parsed && parsed.name === "BarrelBottled").args.newTokenIds[0];
+
+      await expect(wine.connect(producer).proposeSwap(uncertifiedCase, aliceCase))
+        .to.be.revertedWithCustomError(wine, "NotCertified")
+        .withArgs(uncertifiedCase);
+    });
+
     it("refuse un token demandé qui n'existe pas", async function () {
       const { wine, alice, aliceCase } = await loadFixture(swapFixture);
       await expect(

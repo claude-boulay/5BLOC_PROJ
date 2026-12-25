@@ -239,6 +239,16 @@ describe("WineNFT - conversions", function () {
       ).to.be.revertedWithCustomError(wine, "InvalidTokenType");
     });
 
+    it("refuse un compte qui n'est pas producteur", async function () {
+      const { wine, producer, alice, barrelId } = await loadFixture(certifiedBarrelFixture);
+      await wine.connect(producer).transferFrom(producer.address, alice.address, barrelId);
+      await time.increase(COOLDOWN);
+
+      await expect(
+        wine.connect(alice).bottleBarrelToBottles(barrelId, 1)
+      ).to.be.revertedWithCustomError(wine, "AccessControlUnauthorizedAccount");
+    });
+
     it("refuse un producteur qui n'est pas propriétaire", async function () {
       const { wine, otherProducer, barrelId } = await loadFixture(certifiedBarrelFixture);
       await expect(
