@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grand Cru - Certification de vins</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Grand Cru</h1>
+        <p class="subtitle">Certification et traçabilité de grands crus sur Ethereum</p>
+      </div>
+      <button id="connect-button">Connecter MetaMask</button>
+    </header>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <main>
+      <section id="welcome" class="card">
+        <h2>Bienvenue</h2>
+        <p>
+          Chaque fût, caisse et bouteille est un token ERC-721. Connectez MetaMask pour vérifier un vin,
+          consulter vos lots ou échanger.
+        </p>
+        <p id="wallet-warning" class="warning hidden"></p>
+      </section>
+
+      <section id="account" class="card hidden">
+        <h2>Mon compte</h2>
+        <div class="grid">
+          <div><span class="label">Adresse</span><span id="account-address" class="mono"></span></div>
+          <div><span class="label">Réseau</span><span id="account-network"></span></div>
+          <div><span class="label">Rôles</span><span id="account-roles"></span></div>
+          <div><span class="label">Volume détenu</span><span id="account-holding"></span></div>
+          <div><span class="label">Prochaine transaction</span><span id="account-cooldown"></span></div>
+          <div><span class="label">Contrat</span><span id="contract-address" class="mono"></span></div>
+        </div>
+      </section>
+
+      <section id="verify" class="card hidden">
+        <h2>Vérifier un token</h2>
+        <form id="verify-form" class="inline-form">
+          <input id="verify-id" type="number" min="1" placeholder="Numéro du token" required />
+          <button type="submit">Vérifier</button>
+        </form>
+        <div id="verify-result"></div>
+      </section>
+
+      <section id="mine" class="card hidden">
+        <div class="section-head">
+          <h2>Mes tokens</h2>
+          <div>
+            <button id="group-button" class="secondary" disabled>Regrouper 12 bouteilles (0/12)</button>
+            <button id="refresh-button" class="secondary">Actualiser</button>
+          </div>
+        </div>
+        <div id="my-tokens" class="token-list"></div>
+      </section>
+
+      <section id="swaps" class="card hidden">
+        <h2>Échanges ouverts</h2>
+        <div id="swap-list"></div>
+      </section>
+
+      <section id="producer" class="card hidden">
+        <h2>Producteur : créer un fût</h2>
+        <form id="mint-form" class="form-grid">
+          <label>Nom du vin<input name="name" required placeholder="Château X, grand cru 2015" /></label>
+          <label>Valeur (€)<input name="value" type="number" min="0" required /></label>
+          <label
+            >Type
+            <select name="wineType">
+              <option value="0">Rouge</option>
+              <option value="1">Blanc</option>
+              <option value="2">Rosé</option>
+            </select>
+          </label>
+          <label>Millésime<input name="vintage" type="number" min="1900" max="2100" required /></label>
+          <label>Origine<input name="origin" required placeholder="Pauillac, Bordeaux, France" /></label>
+          <label>CID des métadonnées<input name="metadataCid" required placeholder="bafy..." /></label>
+          <button type="submit">Créer le fût</button>
+        </form>
+      </section>
+
+      <section id="certifier" class="card hidden">
+        <h2>Certificateur</h2>
+        <h3>Certifier un token</h3>
+        <form id="certify-form" class="form-grid">
+          <label>Token<input name="tokenId" type="number" min="1" required /></label>
+          <label>Localisation<input name="location" required placeholder="Cave de Lyon" /></label>
+          <label>CID du certificat<input name="certificateCid" required placeholder="bafy..." /></label>
+          <button type="submit">Certifier</button>
+        </form>
+        <h3>Changer la localisation</h3>
+        <form id="location-form" class="form-grid">
+          <label>Token<input name="tokenId" type="number" min="1" required /></label>
+          <label>Nouvelle localisation<input name="location" required /></label>
+          <button type="submit">Mettre à jour</button>
+        </form>
+      </section>
+
+      <section id="admin" class="card hidden">
+        <h2>Administration : attribuer un rôle</h2>
+        <form id="role-form" class="form-grid">
+          <label>Adresse<input name="account" required placeholder="0x..." /></label>
+          <label
+            >Rôle
+            <select name="role">
+              <option value="PRODUCER_ROLE">Producteur</option>
+              <option value="CERTIFIER_ROLE">Certificateur</option>
+            </select>
+          </label>
+          <button type="submit">Attribuer</button>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
