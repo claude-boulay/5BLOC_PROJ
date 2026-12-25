@@ -21,3 +21,6 @@ build/
 .idea/
 .DS_Store
 Thumbs.db
+
+# deploiements locaux, recrees a chaque lancement de hardhat node
+deployments/localhost.json

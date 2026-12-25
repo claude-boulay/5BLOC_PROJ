@@ -1,0 +1,38 @@
+[
+  {
+    "id": "trois-chenes-2016",
+    "name": "Château des Trois Chênes, grand cru 2016",
+    "description": "Saint-Émilion grand cru, assemblage merlot et cabernet franc, élevé 18 mois en fût de chêne.",
+    "wineType": "Rouge",
+    "vintage": 2016,
+    "origin": "Saint-Émilion, Bordeaux, France",
+    "grapes": ["Merlot", "Cabernet franc"],
+    "value": 54000,
+    "location": "Chai du Château des Trois Chênes, Saint-Émilion",
+    "certificate": "certificats/trois-chenes-2016.pdf"
+  },
+  {
+    "id": "vent-d-ouest-2015",
+    "name": "Château Vent d'Ouest, grand cru 2015",
+    "description": "Pauillac à dominante cabernet sauvignon, millésime solaire, élevé 20 mois en fût neuf.",
+    "wineType": "Rouge",
+    "vintage": 2015,
+    "origin": "Pauillac, Bordeaux, France",
+    "grapes": ["Cabernet sauvignon", "Merlot"],
+    "value": 90000,
+    "location": "Entrepôt sous douane de Bordeaux",
+    "certificate": "certificats/vent-d-ouest-2015.pdf"
+  },
+  {
+    "id": "hautes-brumes-2018",
+    "name": "Domaine des Hautes Brumes, grand cru 2018",
+    "description": "Chardonnay de Bourgogne, vendanges manuelles, élevage sur lies pendant 16 mois.",
+    "wineType": "Blanc",
+    "vintage": 2018,
+    "origin": "Côte de Beaune, Bourgogne, France",
+    "grapes": ["Chardonnay"],
+    "value": 72000,
+    "location": "Cave du Domaine des Hautes Brumes, Beaune",
+    "certificate": "certificats/hautes-brumes-2018.pdf"
+  }
+]
