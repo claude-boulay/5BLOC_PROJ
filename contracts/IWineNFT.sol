@@ -50,6 +50,7 @@ interface IWineNFT {
     error VolumeMismatch();
     error SwapNotOpen(uint256 swapId);
     error NotSwapParty(uint256 swapId, address caller);
+    error InvalidSwap();
 
     // Production et certification
     function mintBarrel(
@@ -88,6 +89,7 @@ interface IWineNFT {
     function proposeSwap(uint256 offeredTokenId, uint256 requestedTokenId) external returns (uint256 swapId);
     function acceptSwap(uint256 swapId) external;
     function cancelSwap(uint256 swapId) external;
+    function getSwap(uint256 swapId) external view returns (SwapOffer memory);
 
     // Lecture
     function getWineInfo(uint256 tokenId) external view returns (WineInfo memory);

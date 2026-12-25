@@ -31,6 +31,14 @@ contract WineNFT is ERC721, AccessControl, IWineNFT {
     mapping(address => uint256) private _holdings;
     mapping(address => uint256) private _lastActionAt;
 
+    uint256 private _nextSwapId = 1;
+    mapping(uint256 => SwapOffer) private _swaps;
+
+    // Pendant un echange les deux tokens ont le meme volume, donc le volume
+    // detenu par chacun ne change pas. On coupe la verification de la limite
+    // le temps des deux transferts.
+    bool private _swapInProgress;
+
     constructor(uint256 cooldown_, uint256 lockDuration_, uint256 holdingLimit_)
         ERC721("Grand Cru", "WINE")
     {
@@ -271,18 +279,56 @@ contract WineNFT is ERC721, AccessControl, IWineNFT {
         if (ownerOf(tokenId) != msg.sender) revert NotTokenOwner(tokenId, msg.sender);
     }
 
-    // ---------- Echange direct (etape 3) ----------
+    // ---------- Echange direct ----------
 
-    function proposeSwap(uint256, uint256) external pure returns (uint256) {
-        revert("Not implemented");
+    // Pas de depot: chacun garde son token jusqu'a l'acceptation.
+    function proposeSwap(uint256 offeredTokenId, uint256 requestedTokenId) external returns (uint256 swapId) {
+        _requireOwnerOf(offeredTokenId);
+        if (ownerOf(requestedTokenId) == msg.sender) revert InvalidSwap();
+        if (_volumes[offeredTokenId] != _volumes[requestedTokenId]) revert VolumeMismatch();
+        if (_wines[offeredTokenId].certifiedBy == address(0)) revert NotCertified(offeredTokenId);
+        if (_wines[requestedTokenId].certifiedBy == address(0)) revert NotCertified(requestedTokenId);
+
+        swapId = _nextSwapId++;
+        _swaps[swapId] = SwapOffer({
+            proposer: msg.sender,
+            offeredTokenId: offeredTokenId,
+            requestedTokenId: requestedTokenId,
+            open: true
+        });
+
+        emit SwapProposed(swapId, msg.sender, offeredTokenId, requestedTokenId);
     }
 
-    function acceptSwap(uint256) external pure {
-        revert("Not implemented");
+    function acceptSwap(uint256 swapId) external {
+        SwapOffer storage offer = _swaps[swapId];
+        if (!offer.open) revert SwapNotOpen(swapId);
+        if (ownerOf(offer.requestedTokenId) != msg.sender) revert NotSwapParty(swapId, msg.sender);
+
+        address proposer = offer.proposer;
+        // le proposeur a pu ceder son token depuis l'offre
+        if (ownerOf(offer.offeredTokenId) != proposer) revert NotTokenOwner(offer.offeredTokenId, proposer);
+
+        offer.open = false;
+
+        _useCooldown(proposer);
+        _useCooldown(msg.sender);
+
+        _swapInProgress = true;
+        _transfer(proposer, msg.sender, offer.offeredTokenId);
+        _transfer(msg.sender, proposer, offer.requestedTokenId);
+        _swapInProgress = false;
+
+        emit SwapAccepted(swapId);
     }
 
-    function cancelSwap(uint256) external pure {
-        revert("Not implemented");
+    function cancelSwap(uint256 swapId) external {
+        SwapOffer storage offer = _swaps[swapId];
+        if (!offer.open) revert SwapNotOpen(swapId);
+        if (offer.proposer != msg.sender) revert NotSwapParty(swapId, msg.sender);
+
+        offer.open = false;
+        emit SwapCancelled(swapId);
     }
 
     // ---------- Transferts ----------
@@ -318,7 +364,7 @@ contract WineNFT is ERC721, AccessControl, IWineNFT {
 
         if (to != address(0)) {
             _holdings[to] += volume;
-            if (!hasRole(PRODUCER_ROLE, to) && _holdings[to] > _holdingLimit) {
+            if (!_swapInProgress && !hasRole(PRODUCER_ROLE, to) && _holdings[to] > _holdingLimit) {
                 revert HoldingLimitExceeded(to, _holdings[to], _holdingLimit);
             }
             _lockedUntil[tokenId] = block.timestamp + _lockDuration;
@@ -344,6 +390,10 @@ contract WineNFT is ERC721, AccessControl, IWineNFT {
     function getWineInfo(uint256 tokenId) external view returns (WineInfo memory) {
         if (_wines[tokenId].createdAt == 0) revert ERC721NonexistentToken(tokenId);
         return _wines[tokenId];
+    }
+
+    function getSwap(uint256 swapId) external view returns (SwapOffer memory) {
+        return _swaps[swapId];
     }
 
     function tokenURI(uint256 tokenId) public view override returns (string memory) {
