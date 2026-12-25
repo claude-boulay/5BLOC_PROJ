@@ -402,9 +402,13 @@ Le contrat est déployé sur Sepolia :
 
 | | |
 |---|---|
-| Adresse | `0xe2B21B9ac2c9DFc8C8179B46F258A8c37D64e652` |
-| Bloc | 12408982 |
+| Adresse | `0x3A2168BE46743cF691785aE9bFFA8f12a3B2015D` |
+| Bloc | 12409180 |
 | Paramètres | cooldown 30 s, lock 600 s, limite 175 000 cl |
+
+Une première version, identique mais écrite en un seul fichier, avait été déployée à
+`0xe2B21B9ac2c9DFc8C8179B46F258A8c37D64e652`. Nous l'avons redéployée après avoir découpé le contrat, pour que le
+code en ligne corresponde exactement aux sources du dépôt. L'ancienne adresse n'est plus utilisée.
 
 `scripts/deploy.js` déploie et écrit `deployments/<réseau>.json`. `scripts/seed.js`
 attribue les rôles puis crée et certifie un fût par vin de démo. Sur Sepolia, il n'y a

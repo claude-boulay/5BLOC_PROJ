@@ -20,7 +20,7 @@ Le rapport technique est dans [`docs/rapport-technique.md`](docs/rapport-techniq
 
 | Réseau | Adresse |
 |---|---|
-| Sepolia | [`0xe2B21B9ac2c9DFc8C8179B46F258A8c37D64e652`](https://sepolia.etherscan.io/address/0xe2B21B9ac2c9DFc8C8179B46F258A8c37D64e652) |
+| Sepolia | [`0x3A2168BE46743cF691785aE9bFFA8f12a3B2015D`](https://sepolia.etherscan.io/address/0x3A2168BE46743cF691785aE9bFFA8f12a3B2015D) |
 
 Paramètres : cooldown de 30 s, lock de 10 min, limite de possession de 1750 L.
 L'adresse et l'ABI sont dans `deployments/sepolia.json`.
